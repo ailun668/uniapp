@@ -11,6 +11,7 @@ Vue.prototype.$store = store;
 // Vue.use(uView)
 
 import uView from "uview-ui";
+import 'uview-ui/index.scss';
 Vue.use(uView)
 
 import auth from "pages/components/auth.vue";

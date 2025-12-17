@@ -24,86 +24,125 @@
 /* 垂直间距 */
 /* 透明度 */
 /* 文章场景相关 */
-.swiperimg.data-v-57280228 {
-  height: 400rpx;
+.home-page.data-v-57280228 {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 20rpx;
 }
-.dispFlex.data-v-57280228 {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
+.home-page .search-bar.data-v-57280228 {
+  padding: 20rpx 30rpx;
+  background-color: #ffd300;
 }
-.dispFlex button.data-v-57280228 {
-  flex: 1;
-  width: 25%;
-  min-width: 25%;
-  max-width: 25%;
+.home-page .banner-section.data-v-57280228 {
+  padding: 20rpx 30rpx;
 }
-.scroll6 .tab.data-v-57280228 {
-  width: 30rpx;
-  height: 30rpx;
+.home-page .category-section.data-v-57280228 {
+  background-color: #fff;
+  margin: 20rpx 0;
+  padding: 20rpx 0;
 }
-.action4.data-v-57280228 {
-  font-size: 60rpx;
-  color: #fff;
-  -webkit-animation: 0.25s, 100ms;
-          animation: 0.25s, 100ms;
-}
-.content.data-v-57280228 {
+.home-page .category-section .category-item.data-v-57280228 {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 }
-.logo.data-v-57280228 {
-  height: 200rpx;
-  width: 200rpx;
-  margin-top: 200rpx;
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: 50rpx;
-}
-.logo2.data-v-57280228 {
-  width: 100rpx;
-  height: 100rpx;
-}
-.text-area.data-v-57280228 {
-  display: flex;
-  justify-content: center;
-}
-.title.data-v-57280228 {
-  font-size: 36rpx;
-  color: #8f8f94;
-}
-.images4.data-v-57280228 {
-  display: flex;
-  justify-content: space-around;
-  text-align: center;
-  margin: 10px 0;
-  width: 100%;
-}
-.images4 image.data-v-57280228 {
+.home-page .category-section .category-item .category-icon.data-v-57280228 {
   width: 80rpx;
   height: 80rpx;
+  margin-bottom: 10rpx;
 }
-.images4 text.data-v-57280228 {
-  display: block;
-  font-size: 12px;
+.home-page .category-section .category-item .category-name.data-v-57280228 {
+  font-size: 24rpx;
+  color: #606266;
 }
-.u-page.data-v-57280228 {
-  padding: 0;
+.home-page .flash-sale-section.data-v-57280228 {
+  background-color: #fff;
+  margin: 20rpx 0;
+  padding: 20rpx;
 }
-.u-demo-block__title.data-v-57280228 {
-  padding: 10px 0 2px 15px;
+.home-page .flash-sale-section .section-header.data-v-57280228 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
 }
-view.data-v-57280228 {
-  width: auto;
-  height: auto;
+.home-page .flash-sale-section .section-header .title.data-v-57280228 {
+  display: flex;
+  align-items: center;
 }
-.swipe-action__content.data-v-57280228 {
-  padding: 25rpx 0;
+.home-page .flash-sale-section .section-header .title .icon.data-v-57280228 {
+  font-size: 36rpx;
+  margin-right: 10rpx;
 }
-.swipe-action__content__text.data-v-57280228 {
-  font-size: 15px;
+.home-page .flash-sale-section .section-header .title .title-text.data-v-57280228 {
+  font-size: 32rpx;
+  font-weight: bold;
   color: #303133;
-  padding-left: 30rpx;
+}
+.home-page .flash-sale-section .section-header .countdown.data-v-57280228 {
+  font-size: 24rpx;
+  color: #fa3534;
+}
+.home-page .flash-sale-section .flash-sale-list.data-v-57280228 {
+  white-space: nowrap;
+  padding: 10rpx 0;
+}
+.home-page .flash-sale-section .flash-sale-list .flash-sale-item.data-v-57280228 {
+  display: inline-block;
+  width: 200rpx;
+  margin-right: 20rpx;
+}
+.home-page .flash-sale-section .flash-sale-list .flash-sale-item .flash-image.data-v-57280228 {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 12rpx;
+}
+.home-page .flash-sale-section .flash-sale-list .flash-sale-item .flash-info.data-v-57280228 {
+  margin-top: 10rpx;
+}
+.home-page .flash-sale-section .flash-sale-list .flash-sale-item .flash-info .flash-price.data-v-57280228 {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 8rpx;
+}
+.home-page .flash-sale-section .flash-sale-list .flash-sale-item .flash-info .flash-price .sale-price.data-v-57280228 {
+  color: #fa3534;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+.home-page .flash-sale-section .flash-sale-list .flash-sale-item .flash-info .flash-price .original-price.data-v-57280228 {
+  color: #909399;
+  font-size: 24rpx;
+  text-decoration: line-through;
+  margin-left: 8rpx;
+}
+.home-page .flash-sale-section .flash-sale-list .flash-sale-item .flash-info .flash-progress .progress-text.data-v-57280228 {
+  display: block;
+  font-size: 20rpx;
+  color: #909399;
+  margin-top: 4rpx;
+  text-align: center;
+}
+.home-page .recommend-section.data-v-57280228 {
+  background-color: #fff;
+  padding: 20rpx;
+  min-height: 400rpx;
+}
+.home-page .recommend-section .section-header.data-v-57280228 {
+  margin-bottom: 20rpx;
+}
+.home-page .recommend-section .section-header .title-text.data-v-57280228 {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #303133;
+}
+.home-page .recommend-section .product-list.data-v-57280228 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.home-page .recommend-section .product-list .product-item.data-v-57280228 {
+  width: 340rpx;
+  margin-bottom: 20rpx;
 }

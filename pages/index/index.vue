@@ -3,10 +3,14 @@
     <!-- 搜索栏 -->
     <view class="search-bar">
       <u-search
+        v-model="searchKeyword"
         placeholder="搜索商品"
-        :disabled="true"
+        :show-action="false"
+        :clearabled="true"
+        shape="round"
+        @search="handleSearch"
         @click="goSearch"
-        bg-color="#ffd300"
+        @custom="handleSearch"
       ></u-search>
     </view>
 
@@ -143,6 +147,8 @@ export default {
 
   data() {
     return {
+      // 搜索关键词
+      searchKeyword: '',
       // 轮播图列表
       bannerList: [],
       // 分类列表
@@ -292,10 +298,31 @@ export default {
     },
 
     /**
-     * 跳转到搜索页
+     * 处理搜索
+     * @param {String} keyword - 搜索关键词
+     */
+    handleSearch(keyword) {
+      const searchKey = keyword || this.searchKeyword
+      if (!searchKey || !searchKey.trim()) {
+        this.$u.toast('请输入搜索关键词')
+        return
+      }
+      // 跳转到搜索页，并传递关键词
+      uni.navigateTo({
+        url: `/pages/search/index?keyword=${encodeURIComponent(searchKey.trim())}`
+      })
+    },
+
+    /**
+     * 跳转到搜索页（点击搜索框时）
      */
     goSearch() {
-      uni.navigateTo({ url: '/pages/search/index' })
+      // 如果已有关键词，直接搜索；否则跳转到搜索页
+      if (this.searchKeyword && this.searchKeyword.trim()) {
+        this.handleSearch()
+      } else {
+        uni.navigateTo({ url: '/pages/search/index' })
+      }
     },
 
     /**

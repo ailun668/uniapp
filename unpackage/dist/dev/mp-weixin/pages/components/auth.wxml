@@ -1,1 +1,1 @@
-<view>登录组件<u-button vue-id="e99a8a24-1" type="primary" text="页面跳转" data-event-opts="{{[['^click',[['navigateTo3']]]]}}" bind:click="__e" bind:__l="__l"></u-button></view>
+<view> 登录组件 <u-button vue-id="e99a8a24-1" type="primary" text="页面跳转" data-event-opts="{{[['^click',[['navigateTo3']]]]}}" bind:click="__e" bind:__l="__l"></u-button></view>

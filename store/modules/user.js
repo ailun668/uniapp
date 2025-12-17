@@ -95,27 +95,32 @@ const actions = {
   /**
    * 微信登录
    * @param {Object} context - Vuex context
-   * @param {Object} payload - 登录参数
+   * @param {Object} payload - 登录参数 {code, userInfo, appid}
    */
   async wxLogin({ commit }, payload = {}) {
     try {
-      // 1. 获取微信登录code
-      const loginRes = await new Promise((resolve, reject) => {
-        uni.login({
-          provider: 'weixin',
-          success: resolve,
-          fail: reject
-        })
-      })
+      let loginCode = payload.code
 
-      console.log('微信登录code:', loginRes.code)
+      // 1. 如果没有传入code,则获取微信登录code
+      if (!loginCode) {
+        const loginRes = await new Promise((resolve, reject) => {
+          uni.login({
+            provider: 'weixin',
+            success: resolve,
+            fail: reject
+          })
+        })
+        loginCode = loginRes.code
+      }
+
+      console.log('微信登录code:', loginCode)
 
       // 2. 调用后端登录接口(这里使用Mock数据)
       const Mock = require('@/mock/index.js').default
       const res = await Mock.login({
-        code: loginRes.code,
-        appid: 'wx5d480e15a75c53c9',
-        ...payload
+        code: loginCode,
+        appid: payload.appid || 'wx5d480e15a75c53c9',
+        userInfo: payload.userInfo
       })
 
       if (res.code === 200) {

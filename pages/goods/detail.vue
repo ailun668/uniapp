@@ -22,7 +22,7 @@
           <text class="vip-price" v-if="product.vipPrice">会员价¥{{ product.vipPrice }}</text>
         </view>
         <view class="share-btn" @click="handleShare">
-          <u-icon name="share" size="40" color="#606266"></u-icon>
+          <Icon name="share" :size="40" color="#606266" />
         </view>
       </view>
 
@@ -89,7 +89,7 @@
       </view>
       <view class="sku-preview">
         <text class="sku-text">{{ selectedSkuText || '请选择规格' }}</text>
-        <u-icon name="arrow-right" size="28" color="#909399"></u-icon>
+        <Icon name="arrow-right" :size="28" color="#909399" />
       </view>
     </view>
 
@@ -187,15 +187,15 @@
     <view class="bottom-bar">
       <view class="bar-left">
         <view class="bar-item" @click="goHome">
-          <u-icon name="home" size="44"></u-icon>
+          <Icon name="home-fill" :size="50" color="#303133" />
           <text>首页</text>
         </view>
         <view class="bar-item" @click="handleFavorite">
-          <u-icon :name="isFavorite ? 'heart-fill' : 'heart'" size="44" :color="isFavorite ? '#fa3534' : ''"></u-icon>
-          <text>收藏</text>
+          <Icon :name="isFavorite ? 'heart-fill' : 'heart'" :size="50" :color="isFavorite ? '#fa3534' : '#303133'" />
+          <text :style="{ color: isFavorite ? '#fa3534' : '' }">收藏</text>
         </view>
         <view class="bar-item" @click="goCart">
-          <u-icon name="shopping-cart" size="44"></u-icon>
+          <Icon name="shopping-cart-fill" :size="50" color="#303133" />
           <text>购物车</text>
           <u-badge :value="cartCount" :offset="[-10, -5]" v-if="cartCount > 0"></u-badge>
         </view>
@@ -216,7 +216,7 @@
             <text class="sku-stock">库存{{ currentStock }}件</text>
             <text class="sku-selected">已选择: {{ selectedSkuText || '请选择' }}</text>
           </view>
-          <u-icon name="close" size="40" @click="showSkuPopup = false" class="close-icon"></u-icon>
+          <Icon name="close" :size="40" @click="showSkuPopup = false" class="close-icon" />
         </view>
 
         <!-- SKU选项 -->
@@ -261,6 +261,7 @@
 import Mock from '@/mock/index.js'
 import { formatSales, formatTime } from '@/utils/format.js'
 import { mapGetters, mapActions } from 'vuex'
+import Icon from '@/components/Icon/index.vue'
 
 /**
  * @page ProductDetail
@@ -270,6 +271,10 @@ import { mapGetters, mapActions } from 'vuex'
  */
 export default {
   name: 'ProductDetail',
+
+  components: {
+    Icon
+  },
 
   data() {
     return {
@@ -937,14 +942,15 @@ export default {
 
     .bar-left {
       display: flex;
-      gap: 40rpx;
+      gap: 48rpx;
 
       .bar-item {
         position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
-        font-size: 20rpx;
+        gap: 8rpx;
+        font-size: 22rpx;
         color: #606266;
       }
     }

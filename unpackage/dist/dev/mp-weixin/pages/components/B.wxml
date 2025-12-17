@@ -1,1 +1,0 @@
-<view>BBBBBBBBBBBBB<u-button vue-id="6de2bd44-1" type="primary" text="页面跳转" data-event-opts="{{[['^click',[['navigateTo3']]]]}}" bind:click="__e" bind:__l="__l"></u-button></view>

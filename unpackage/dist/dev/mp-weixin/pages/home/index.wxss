@@ -1,11 +1,499 @@
-
-.margin3.data-v-71e217db {
-	margin: 20rpx;
-	margin: 20rpx;
+@charset "UTF-8";
+/**
+ * 这里是uni-app内置的常用样式变量
+ *
+ * uni-app 官方扩展插件及插件市场（https://ext.dcloud.net.cn）上很多三方插件均使用了这些样式变量
+ * 如果你是插件开发者，建议你使用scss预处理，并在插件代码中直接使用这些变量（无需 import 这个文件），方便用户通过搭积木的方式开发整体风格一致的App
+ *
+ */
+/**
+ * 如果你是App开发者（插件使用者），你可以通过修改这些变量来定制自己的插件主题，实现自定义主题功能
+ *
+ * 如果你的项目同样使用了scss预处理，你也可以直接在你的 scss 代码中使用如下变量，同时无需 import 这个文件
+ */
+/* 颜色变量 */
+/* 行为相关颜色 */
+/* 文字基本颜色 */
+/* 背景颜色 */
+/* 边框颜色 */
+/* 尺寸变量 */
+/* 文字尺寸 */
+/* 图片尺寸 */
+/* Border Radius */
+/* 水平间距 */
+/* 垂直间距 */
+/* 透明度 */
+/* 文章场景相关 */
+.auth-page.data-v-71e217db {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fff 0%, #f5f5f5 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 60rpx;
+  padding-bottom: 40rpx;
 }
-button.data-v-71e217db {
-	width: 300rpx;
-	font-size: 30rpx;
-	margin: 10rpx;
+.auth-page .logo-section.data-v-71e217db {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 100rpx;
+  margin-bottom: 40rpx;
 }
-
+.auth-page .logo-section .logo.data-v-71e217db {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 40rpx;
+  margin-bottom: 30rpx;
+  background-color: #ffd300;
+  transition: -webkit-transform 0.3s ease;
+  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, -webkit-transform 0.3s ease;
+}
+.auth-page .logo-section .logo.data-v-71e217db:active {
+  -webkit-transform: scale(0.95);
+          transform: scale(0.95);
+}
+.auth-page .logo-section .logo.logo-placeholder.data-v-71e217db {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ffd300 0%, #ffed4e 100%);
+}
+.auth-page .logo-section .logo.logo-placeholder .logo-text.data-v-71e217db {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #303133;
+}
+.auth-page .logo-section .brand-name.data-v-71e217db {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #303133;
+  margin-bottom: 16rpx;
+}
+.auth-page .logo-section .brand-slogan.data-v-71e217db {
+  font-size: 28rpx;
+  color: #606266;
+  text-align: center;
+  line-height: 40rpx;
+  margin-bottom: 20rpx;
+}
+.auth-page .logo-section .social-proof.data-v-71e217db {
+  display: flex;
+  gap: 30rpx;
+  margin-top: 20rpx;
+}
+.auth-page .logo-section .social-proof .proof-item.data-v-71e217db {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 20rpx;
+  background-color: rgba(255, 211, 0, 0.1);
+  border-radius: 20rpx;
+}
+.auth-page .logo-section .social-proof .proof-item .proof-text.data-v-71e217db {
+  font-size: 24rpx;
+  color: #606266;
+}
+.auth-page .benefits-section.data-v-71e217db {
+  width: 100%;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+.auth-page .benefits-section .benefits-header.data-v-71e217db {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.auth-page .benefits-section .benefits-header .benefits-title.data-v-71e217db {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #303133;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.auth-page .benefits-section .benefits-header .benefits-title .benefits-badge.data-v-71e217db {
+  font-size: 20rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+}
+.auth-page .benefits-section .benefits-content.data-v-71e217db {
+  margin-top: 30rpx;
+}
+.auth-page .benefits-section .benefits-content .benefits-list.data-v-71e217db {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.auth-page .benefits-section .benefits-content .benefits-list .benefit-item.data-v-71e217db {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #fafafa;
+  border-radius: 12rpx;
+  transition: all 0.3s ease;
+}
+.auth-page .benefits-section .benefits-content .benefits-list .benefit-item.highlight.data-v-71e217db {
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 82, 82, 0.05) 100%);
+  border: 1rpx solid rgba(255, 107, 107, 0.3);
+}
+.auth-page .benefits-section .benefits-content .benefits-list .benefit-item.data-v-71e217db:active {
+  background-color: #f0f0f0;
+  -webkit-transform: scale(0.98);
+          transform: scale(0.98);
+}
+.auth-page .benefits-section .benefits-content .benefits-list .benefit-item .benefit-content.data-v-71e217db {
+  flex: 1;
+  margin-left: 16rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+.auth-page .benefits-section .benefits-content .benefits-list .benefit-item .benefit-content .benefit-text.data-v-71e217db {
+  font-size: 28rpx;
+  color: #303133;
+  font-weight: 500;
+}
+.auth-page .benefits-section .benefits-content .benefits-list .benefit-item .benefit-content .benefit-desc.data-v-71e217db {
+  font-size: 24rpx;
+  color: #909399;
+}
+.auth-page .benefits-section .benefits-content .benefits-tip.data-v-71e217db {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 20rpx;
+  padding: 16rpx;
+  background-color: rgba(255, 107, 107, 0.1);
+  border-radius: 12rpx;
+}
+.auth-page .benefits-section .benefits-content .benefits-tip .tip-text.data-v-71e217db {
+  font-size: 24rpx;
+  color: #ff6b6b;
+  font-weight: 500;
+}
+.auth-page .auth-description.data-v-71e217db {
+  width: 100%;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+.auth-page .auth-description .auth-header.data-v-71e217db {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.auth-page .auth-description .auth-header .desc-title.data-v-71e217db {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #303133;
+  line-height: 44rpx;
+}
+.auth-page .auth-description .auth-content.data-v-71e217db {
+  margin-top: 20rpx;
+}
+.auth-page .auth-description .auth-content .desc-subtitle.data-v-71e217db {
+  font-size: 26rpx;
+  color: #606266;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+.auth-page .auth-description .auth-content .permission-list.data-v-71e217db {
+  margin: 30rpx 0;
+  padding: 0 20rpx;
+}
+.auth-page .auth-description .auth-content .permission-list .permission-item.data-v-71e217db {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 24rpx;
+}
+.auth-page .auth-description .auth-content .permission-list .permission-item.data-v-71e217db:last-child {
+  margin-bottom: 0;
+}
+.auth-page .auth-description .auth-content .permission-list .permission-item .permission-content.data-v-71e217db {
+  flex: 1;
+  margin-left: 12rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+.auth-page .auth-description .auth-content .permission-list .permission-item .permission-content .permission-text.data-v-71e217db {
+  font-size: 28rpx;
+  color: #303133;
+  font-weight: 500;
+}
+.auth-page .auth-description .auth-content .permission-list .permission-item .permission-content .permission-desc.data-v-71e217db {
+  font-size: 24rpx;
+  color: #909399;
+}
+.auth-page .auth-description .auth-content .privacy-note.data-v-71e217db {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 30rpx;
+  padding-top: 30rpx;
+  border-top: 1rpx solid #e4e7ed;
+}
+.auth-page .auth-description .auth-content .privacy-note .privacy-text.data-v-71e217db {
+  font-size: 24rpx;
+  color: #909399;
+  margin-left: 8rpx;
+}
+.auth-page .login-progress.data-v-71e217db {
+  width: 100%;
+  margin-bottom: 30rpx;
+}
+.auth-page .login-progress .progress-bar.data-v-71e217db {
+  width: 100%;
+  height: 8rpx;
+  background-color: #e4e7ed;
+  border-radius: 4rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+.auth-page .login-progress .progress-bar .progress-fill.data-v-71e217db {
+  height: 100%;
+  background: linear-gradient(90deg, #07c160 0%, #06ad56 100%);
+  border-radius: 4rpx;
+  transition: width 0.3s ease;
+}
+.auth-page .login-progress .progress-steps.data-v-71e217db {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20rpx;
+}
+.auth-page .login-progress .progress-steps .step-item.data-v-71e217db {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  flex: 1;
+}
+.auth-page .login-progress .progress-steps .step-item .step-dot.data-v-71e217db {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background-color: #e4e7ed;
+  transition: all 0.3s ease;
+}
+.auth-page .login-progress .progress-steps .step-item .step-text.data-v-71e217db {
+  font-size: 22rpx;
+  color: #909399;
+  transition: color 0.3s ease;
+}
+.auth-page .login-progress .progress-steps .step-item.active .step-dot.data-v-71e217db {
+  background-color: #07c160;
+  -webkit-transform: scale(1.2);
+          transform: scale(1.2);
+}
+.auth-page .login-progress .progress-steps .step-item.active .step-text.data-v-71e217db {
+  color: #07c160;
+  font-weight: 500;
+}
+.auth-page .login-progress .progress-steps .step-item.completed .step-dot.data-v-71e217db {
+  background-color: #07c160;
+}
+.auth-page .login-progress .progress-steps .step-item.completed .step-text.data-v-71e217db {
+  color: #07c160;
+}
+.auth-page .agreement-checkbox.data-v-71e217db {
+  width: 100%;
+  margin-bottom: 20rpx;
+  padding: 0 10rpx;
+}
+.auth-page .agreement-checkbox .checkbox-text.data-v-71e217db {
+  font-size: 24rpx;
+  color: #606266;
+  line-height: 36rpx;
+}
+.auth-page .agreement-checkbox .checkbox-text .link.data-v-71e217db {
+  color: #ffd300;
+  text-decoration: underline;
+}
+.auth-page .auth-button-wrapper.data-v-71e217db {
+  width: 100%;
+  margin-bottom: 20rpx;
+}
+.auth-page .auth-button-wrapper .auth-button.data-v-71e217db {
+  transition: all 0.3s ease;
+}
+.auth-page .auth-button-wrapper .auth-button.data-v-71e217db:active {
+  -webkit-transform: scale(0.98);
+          transform: scale(0.98);
+  box-shadow: 0 4rpx 12rpx rgba(7, 193, 96, 0.2) !important;
+}
+.auth-page .auth-button-wrapper .button-content.data-v-71e217db {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+.auth-page .auth-button-wrapper .button-content .button-text.data-v-71e217db {
+  font-size: 32rpx;
+  color: #fff;
+  font-weight: bold;
+}
+.auth-page .success-animation.data-v-71e217db {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  -webkit-animation: fadeIn-data-v-71e217db 0.3s ease;
+          animation: fadeIn-data-v-71e217db 0.3s ease;
+}
+.auth-page .success-animation .success-content.data-v-71e217db {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 60rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+  -webkit-animation: scaleIn-data-v-71e217db 0.3s ease;
+          animation: scaleIn-data-v-71e217db 0.3s ease;
+}
+.auth-page .success-animation .success-content .success-icon.data-v-71e217db {
+  -webkit-animation: checkmark-data-v-71e217db 0.6s ease;
+          animation: checkmark-data-v-71e217db 0.6s ease;
+}
+.auth-page .success-animation .success-content .success-text.data-v-71e217db {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #303133;
+}
+.auth-page .success-animation .success-content .success-desc.data-v-71e217db {
+  font-size: 26rpx;
+  color: #909399;
+}
+.auth-page .guest-section.data-v-71e217db {
+  width: 100%;
+  margin-bottom: 30rpx;
+}
+.auth-page .guest-section .guest-button.data-v-71e217db {
+  transition: all 0.3s ease;
+}
+.auth-page .guest-section .guest-button.data-v-71e217db:active {
+  -webkit-transform: scale(0.98);
+          transform: scale(0.98);
+  opacity: 0.8;
+}
+.auth-page .guest-section .guest-button .guest-button-content.data-v-71e217db {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+.auth-page .guest-section .guest-button .guest-button-content .guest-button-text.data-v-71e217db {
+  font-size: 28rpx;
+  color: #909399;
+}
+.auth-page .agreement-section.data-v-71e217db {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 0 30rpx;
+  gap: 4rpx;
+}
+.auth-page .agreement-section .agreement-text.data-v-71e217db {
+  font-size: 24rpx;
+  color: #909399;
+  line-height: 36rpx;
+}
+.auth-page .agreement-section .agreement-link.data-v-71e217db {
+  font-size: 24rpx;
+  color: #ffd300;
+  line-height: 36rpx;
+  font-weight: 500;
+  text-decoration: underline;
+  transition: all 0.3s ease;
+}
+.auth-page .agreement-section .agreement-link.data-v-71e217db:active {
+  color: #e6be00;
+  -webkit-transform: scale(0.98);
+          transform: scale(0.98);
+}
+@-webkit-keyframes fadeIn-data-v-71e217db {
+from {
+    opacity: 0;
+}
+to {
+    opacity: 1;
+}
+}
+@keyframes fadeIn-data-v-71e217db {
+from {
+    opacity: 0;
+}
+to {
+    opacity: 1;
+}
+}
+@-webkit-keyframes scaleIn-data-v-71e217db {
+from {
+    -webkit-transform: scale(0.8);
+            transform: scale(0.8);
+    opacity: 0;
+}
+to {
+    -webkit-transform: scale(1);
+            transform: scale(1);
+    opacity: 1;
+}
+}
+@keyframes scaleIn-data-v-71e217db {
+from {
+    -webkit-transform: scale(0.8);
+            transform: scale(0.8);
+    opacity: 0;
+}
+to {
+    -webkit-transform: scale(1);
+            transform: scale(1);
+    opacity: 1;
+}
+}
+@-webkit-keyframes checkmark-data-v-71e217db {
+0% {
+    -webkit-transform: scale(0);
+            transform: scale(0);
+}
+50% {
+    -webkit-transform: scale(1.2);
+            transform: scale(1.2);
+}
+100% {
+    -webkit-transform: scale(1);
+            transform: scale(1);
+}
+}
+@keyframes checkmark-data-v-71e217db {
+0% {
+    -webkit-transform: scale(0);
+            transform: scale(0);
+}
+50% {
+    -webkit-transform: scale(1.2);
+            transform: scale(1.2);
+}
+100% {
+    -webkit-transform: scale(1);
+            transform: scale(1);
+}
+}

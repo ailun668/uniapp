@@ -1,9 +1,12 @@
 {
   "navigationBarTitleText": "我的",
   "usingComponents": {
-    "u-subsection": "/node-modules/uview-ui/components/u-subsection/u-subsection",
-    "u-button": "/node-modules/uview-ui/components/u-button/u-button",
-    "aa": "/pages/components/A",
-    "bb": "/pages/components/B"
+    "u-avatar": "/node-modules/uview-ui/components/u-avatar/u-avatar",
+    "u-icon": "/node-modules/uview-ui/components/u-icon/u-icon",
+    "u-tag": "/node-modules/uview-ui/components/u-tag/u-tag",
+    "u-badge": "/node-modules/uview-ui/components/u-badge/u-badge",
+    "u-grid": "/node-modules/uview-ui/components/u-grid/u-grid",
+    "u-grid-item": "/node-modules/uview-ui/components/u-grid-item/u-grid-item",
+    "u-button": "/node-modules/uview-ui/components/u-button/u-button"
   }
 }

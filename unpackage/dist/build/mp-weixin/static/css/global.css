@@ -1,0 +1,155 @@
+/*
+ 	作者：
+ 	时间：
+ 	描述: 
+*/
+.border,.content1,.border3{
+	border: 1px solid red;
+}
+.title6{
+	font-size: 30rpx;
+	color: red;
+	font-weight: 600;
+}
+
+html {
+	color: #000;
+	-webkit-text-size-adjust: 100%;
+	-ms-text-size-adjust: 100%;
+}
+html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, u, i, center, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td, article, aside, canvas, details, embed, figure, figcaption, footer, header, hgroup, menu, nav, output, ruby, section, summary, time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	font-size: 100%;
+}
+.body {
+	color: #666;
+	font: 12px/18px Microsoft YaHei, SimHei, Heiti SC;
+	-webkit-text-size-adjust: 100%;
+	background: #fff;
+}
+ 
+article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+fieldset, img {
+	border: 0;
+}
+:focus {
+	outline: 0;
+}
+a img, img {
+	-ms-interpolation-mode: bicubic;
+}
+input, img {
+	vertical-align: middle;
+}
+img{max-width:100%}
+ol, ul {
+	list-style: none;
+}
+input, button, textarea, select {
+	outline: medium none;
+	border: none;
+}
+audio, canvas, video {
+	display: inline-block;
+
+}
+body, button, input, select, textarea {
+	font: 12px/1.5 Microsoft YaHei, SimHei, Heiti SC;
+}
+input, select, textarea {
+	font-size: 100%;
+}
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+	table-layout: fixed;
+}
+th {
+	text-align: inherit;
+}
+fieldset, img {
+	border: 0;
+}
+abbr, acronym {
+	border: 0;
+	font-variant: normal;
+}
+del {
+	text-decoration: line-through;
+}
+address, caption, cite, code, dfn, em, th, var {
+	font-style: normal;
+	font-weight: 500;
+}
+ol, ul {
+	list-style: none;
+}
+iframe {
+	display: block;
+	height: expression(1);
+	aho: expression(autoResize());
+}
+caption, th {
+	text-align: left;
+}
+q:before, q:after {
+	content: '';
+}
+sub, sup {
+	line-height: 0;
+	position: relative;
+	vertical-align: baseline;
+}
+sup {
+	top: -0.5em;
+}
+sub {
+	bottom: -0.25em;
+}
+ins, a {
+	text-decoration: none;
+	outline: none;
+}
+a {
+	color: #666;
+ hide-focus: expression(this.hideFocus=true);
+}
+a:link, a:visited, a:focus {
+	text-decoration: none;
+	outline: none;
+}
+a:hover {
+	color: #ff6000;
+	text-decoration: none;
+}
+:focus {
+	outline: 0;
+	-moz-outline-style: 0;
+	text-decoration: none;
+}
+i, em {
+	font-style: normal;
+}
+textarea {
+	resize: none;
+	outline-style: none;
+	overflow: auto;
+}
+
+.clearfix:after {
+	visibility: hidden;
+	display: block;
+	font-size: 0;
+	content: " ";
+	clear: both;
+	height: 0;
+}
+.clearfix {
+	zoom: 1;
+}
+:link, :visited, ins {
+	text-decoration: none;
+}

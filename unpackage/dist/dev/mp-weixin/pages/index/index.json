@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "巨擘科技H5研发中",
+  "usingComponents": {
+    "u-tag": "/node-modules/uview-ui/components/u-tag/u-tag",
+    "u-swipe-action": "/node-modules/uview-ui/components/u-swipe-action/u-swipe-action",
+    "u-swipe-action-item": "/node-modules/uview-ui/components/u-swipe-action-item/u-swipe-action-item",
+    "u-swiper": "/node-modules/uview-ui/components/u-swiper/u-swiper",
+    "zujiantongxin": "/pages/index/children/zujiantongxin",
+    "axios": "/pages/index/children/axios"
+  }
+}

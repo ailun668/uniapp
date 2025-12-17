@@ -1,0 +1,423 @@
+{
+  "description": "飞猪优选电商小程序 - Mock数据文件",
+  "version": "1.0",
+  "updateTime": "2025-12-17",
+
+  "homepage": {
+    "banners": [
+      {
+        "id": 1,
+        "image": "https://picsum.photos/750/400?random=1",
+        "title": "年终大促,全场5折起",
+        "link": "/pages/activity/index?id=1",
+        "sort": 1
+      },
+      {
+        "id": 2,
+        "image": "https://picsum.photos/750/400?random=2",
+        "title": "新品首发,限时特惠",
+        "link": "/pages/goods/detail?id=101",
+        "sort": 2
+      },
+      {
+        "id": 3,
+        "image": "https://picsum.photos/750/400?random=3",
+        "title": "品质生活,精选好物",
+        "link": "/pages/category/index?id=5",
+        "sort": 3
+      }
+    ],
+    "categories": [
+      {"id": 1, "name": "数码家电", "icon": "https://picsum.photos/100/100?random=11", "color": "#FF6B6B"},
+      {"id": 2, "name": "服饰鞋包", "icon": "https://picsum.photos/100/100?random=12", "color": "#4ECDC4"},
+      {"id": 3, "name": "美妆个护", "icon": "https://picsum.photos/100/100?random=13", "color": "#FFE66D"},
+      {"id": 4, "name": "食品生鲜", "icon": "https://picsum.photos/100/100?random=14", "color": "#95E1D3"},
+      {"id": 5, "name": "家居家纺", "icon": "https://picsum.photos/100/100?random=15", "color": "#F38181"},
+      {"id": 6, "name": "运动户外", "icon": "https://picsum.photos/100/100?random=16", "color": "#AA96DA"},
+      {"id": 7, "name": "母婴玩具", "icon": "https://picsum.photos/100/100?random=17", "color": "#FCBAD3"},
+      {"id": 8, "name": "图书文娱", "icon": "https://picsum.photos/100/100?random=18", "color": "#A8D8EA"}
+    ],
+    "flashSale": {
+      "title": "限时秒杀",
+      "endTime": "2025-12-17 23:59:59",
+      "products": [
+        {"id": 1001, "name": "Apple AirPods Pro 2代", "image": "https://picsum.photos/300/300?random=101", "originalPrice": 1999, "salePrice": 1499, "stock": 50, "sold": 38},
+        {"id": 1002, "name": "小米手环8 NFC版", "image": "https://picsum.photos/300/300?random=102", "originalPrice": 299, "salePrice": 199, "stock": 100, "sold": 67},
+        {"id": 1003, "name": "戴森吹风机HD15", "image": "https://picsum.photos/300/300?random=103", "originalPrice": 2990, "salePrice": 2490, "stock": 30, "sold": 22}
+      ]
+    },
+    "recommendProducts": [
+      {"id": 101, "name": "iPhone 15 Pro Max 256GB", "image": "https://picsum.photos/300/300?random=201", "price": 9999, "originalPrice": 10999, "sales": 1234, "tags": ["热销", "新品"], "rating": 4.9, "commentCount": 567},
+      {"id": 102, "name": "Nike Air Max 270 运动鞋", "image": "https://picsum.photos/300/300?random=202", "price": 899, "originalPrice": 1299, "sales": 856, "tags": ["限时特惠"], "rating": 4.7, "commentCount": 432},
+      {"id": 103, "name": "雅诗兰黛小棕瓶精华液50ml", "image": "https://picsum.photos/300/300?random=203", "price": 680, "originalPrice": 880, "sales": 2341, "tags": ["爆款"], "rating": 4.8, "commentCount": 1205},
+      {"id": 104, "name": "三只松鼠坚果大礼包1358g", "image": "https://picsum.photos/300/300?random=204", "price": 99.9, "originalPrice": 159.9, "sales": 5678, "tags": ["好评如潮"], "rating": 4.9, "commentCount": 3421},
+      {"id": 105, "name": "无印良品纯棉四件套", "image": "https://picsum.photos/300/300?random=205", "price": 399, "originalPrice": 599, "sales": 445, "tags": ["精选"], "rating": 4.6, "commentCount": 234},
+      {"id": 106, "name": "Keep 瑜伽垫 10mm加厚", "image": "https://picsum.photos/300/300?random=206", "price": 129, "originalPrice": 199, "sales": 789, "tags": ["运动必备"], "rating": 4.8, "commentCount": 567}
+    ]
+  },
+
+  "productDetail": {
+    "id": 101,
+    "name": "iPhone 15 Pro Max 256GB 深空黑色",
+    "subtitle": "A17 Pro芯片 | 钛金属边框 | 5倍光学变焦",
+    "images": [
+      "https://picsum.photos/750/750?random=401",
+      "https://picsum.photos/750/750?random=402",
+      "https://picsum.photos/750/750?random=403",
+      "https://picsum.photos/750/750?random=404",
+      "https://picsum.photos/750/750?random=405"
+    ],
+    "video": "https://www.w3school.com.cn/example/html5/mov_bbb.mp4",
+    "price": 9999,
+    "originalPrice": 10999,
+    "vipPrice": 9799,
+    "stock": 156,
+    "sales": 1234,
+    "rating": 4.9,
+    "commentCount": 567,
+    "freight": 0,
+    "freightText": "包邮",
+    "tags": ["官方正品", "顺丰速运", "7天无理由"],
+    "coupons": [
+      {"id": 1, "name": "满5000减200", "type": "满减", "condition": 5000, "amount": 200, "status": "可领取"},
+      {"id": 2, "name": "新人专享9折", "type": "折扣", "discount": 0.9, "status": "已领取"}
+    ],
+    "skus": [
+      {
+        "name": "颜色",
+        "values": [
+          {"id": 1, "name": "深空黑色", "image": "https://picsum.photos/100/100?random=501"},
+          {"id": 2, "name": "原色钛金属", "image": "https://picsum.photos/100/100?random=502"},
+          {"id": 3, "name": "白色钛金属", "image": "https://picsum.photos/100/100?random=503"},
+          {"id": 4, "name": "蓝色钛金属", "image": "https://picsum.photos/100/100?random=504"}
+        ]
+      },
+      {
+        "name": "容量",
+        "values": [
+          {"id": 5, "name": "256GB"},
+          {"id": 6, "name": "512GB"},
+          {"id": 7, "name": "1TB"}
+        ]
+      },
+      {
+        "name": "版本",
+        "values": [
+          {"id": 8, "name": "国行"},
+          {"id": 9, "name": "港版"}
+        ]
+      }
+    ],
+    "skuCombinations": [
+      {"skuIds": [1, 5, 8], "price": 9999, "stock": 50, "image": "https://picsum.photos/750/750?random=401"},
+      {"skuIds": [1, 6, 8], "price": 11999, "stock": 30, "image": "https://picsum.photos/750/750?random=401"},
+      {"skuIds": [2, 5, 9], "price": 9599, "stock": 20, "image": "https://picsum.photos/750/750?random=402"}
+    ],
+    "detailImages": [
+      "https://picsum.photos/750/1000?random=601",
+      "https://picsum.photos/750/1000?random=602",
+      "https://picsum.photos/750/1000?random=603",
+      "https://picsum.photos/750/1000?random=604"
+    ],
+    "params": [
+      {"name": "品牌", "value": "Apple"},
+      {"name": "型号", "value": "iPhone 15 Pro Max"},
+      {"name": "上市时间", "value": "2023年9月"},
+      {"name": "屏幕尺寸", "value": "6.7英寸"},
+      {"name": "分辨率", "value": "2796 x 1290"},
+      {"name": "处理器", "value": "A17 Pro"},
+      {"name": "后置摄像头", "value": "4800万主摄 + 1200万超广角 + 1200万长焦"},
+      {"name": "电池容量", "value": "4422mAh"}
+    ],
+    "comments": [
+      {
+        "id": 1,
+        "userId": 1001,
+        "userName": "张**",
+        "avatar": "https://picsum.photos/100/100?random=701",
+        "rating": 5,
+        "content": "手机非常好用,拍照效果惊艳,A17 Pro芯片性能强劲,玩游戏很流畅。钛金属边框质感一流,值得购买!",
+        "images": ["https://picsum.photos/200/200?random=801", "https://picsum.photos/200/200?random=802", "https://picsum.photos/200/200?random=803"],
+        "sku": "深空黑色 256GB 国行",
+        "createTime": "2025-12-10 14:32:15",
+        "likeCount": 128
+      },
+      {
+        "id": 2,
+        "userId": 1002,
+        "userName": "李**",
+        "avatar": "https://picsum.photos/100/100?random=702",
+        "rating": 5,
+        "content": "物流很快,包装完好。5倍光学变焦真的很实用,拍远处的景物也很清晰。续航表现不错,重度使用一天没问题。",
+        "images": ["https://picsum.photos/200/200?random=804"],
+        "sku": "蓝色钛金属 512GB 国行",
+        "createTime": "2025-12-08 09:18:42",
+        "likeCount": 86
+      }
+    ],
+    "recommendProducts": [
+      {"id": 102, "name": "Apple 原装20W快充充电器", "image": "https://picsum.photos/300/300?random=901", "price": 145, "sales": 3456},
+      {"id": 103, "name": "iPhone 15 Pro Max 手机壳", "image": "https://picsum.photos/300/300?random=902", "price": 199, "sales": 2341}
+    ]
+  },
+
+  "cart": {
+    "cartItems": [
+      {
+        "id": 1,
+        "productId": 101,
+        "name": "iPhone 15 Pro Max 256GB",
+        "image": "https://picsum.photos/200/200?random=1001",
+        "sku": "深空黑色 256GB 国行",
+        "price": 9999,
+        "originalPrice": 10999,
+        "quantity": 1,
+        "stock": 156,
+        "selected": true,
+        "valid": true,
+        "shopId": 1,
+        "shopName": "Apple官方旗舰店"
+      },
+      {
+        "id": 2,
+        "productId": 102,
+        "name": "Nike Air Max 270 运动鞋",
+        "image": "https://picsum.photos/200/200?random=1002",
+        "sku": "黑白配色 42码",
+        "price": 899,
+        "originalPrice": 1299,
+        "quantity": 2,
+        "stock": 50,
+        "selected": true,
+        "valid": true,
+        "shopId": 2,
+        "shopName": "Nike官方旗舰店"
+      }
+    ],
+    "summary": {
+      "totalCount": 3,
+      "selectedCount": 3,
+      "totalPrice": 11797,
+      "totalDiscount": 2401,
+      "payPrice": 11797
+    }
+  },
+
+  "userInfo": {
+    "id": 10001,
+    "avatar": "https://picsum.photos/200/200?random=1101",
+    "nickname": "飞猪用户_8888",
+    "mobile": "138****8888",
+    "vipLevel": "VIP3",
+    "vipLevelName": "黄金会员",
+    "points": 2580,
+    "balance": 356.50,
+    "coupons": 5,
+    "orderStats": {
+      "waitPay": 1,
+      "waitDeliver": 2,
+      "waitReceive": 3,
+      "afterSale": 0
+    }
+  },
+
+  "addressList": [
+    {
+      "id": 1,
+      "name": "张三",
+      "mobile": "13800138000",
+      "province": "广东省",
+      "city": "深圳市",
+      "district": "南山区",
+      "detail": "科技园南区深南大道10000号",
+      "postalCode": "518000",
+      "isDefault": true,
+      "label": "家"
+    },
+    {
+      "id": 2,
+      "name": "李四",
+      "mobile": "13900139000",
+      "province": "广东省",
+      "city": "深圳市",
+      "district": "福田区",
+      "detail": "华强北路1000号",
+      "postalCode": "518000",
+      "isDefault": false,
+      "label": "公司"
+    }
+  ],
+
+  "orderList": [
+    {
+      "id": "202512170001",
+      "orderNo": "FZ202512170001234567",
+      "status": "waitPay",
+      "statusText": "待付款",
+      "createTime": "2025-12-17 10:30:00",
+      "payDeadline": "2025-12-17 10:45:00",
+      "products": [
+        {
+          "id": 101,
+          "name": "iPhone 15 Pro Max 256GB",
+          "image": "https://picsum.photos/200/200?random=1401",
+          "sku": "深空黑色 256GB 国行",
+          "price": 9999,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 9999,
+      "freight": 0,
+      "actualAmount": 9799,
+      "buttons": ["取消订单", "立即支付"]
+    },
+    {
+      "id": "202512160002",
+      "orderNo": "FZ202512160002234567",
+      "status": "waitDeliver",
+      "statusText": "待发货",
+      "createTime": "2025-12-16 15:20:00",
+      "payTime": "2025-12-16 15:22:00",
+      "products": [
+        {
+          "id": 102,
+          "name": "Nike Air Max 270 运动鞋",
+          "image": "https://picsum.photos/200/200?random=1402",
+          "sku": "黑白配色 42码",
+          "price": 899,
+          "quantity": 2
+        }
+      ],
+      "totalAmount": 1798,
+      "freight": 0,
+      "actualAmount": 1798,
+      "buttons": ["提醒发货", "申请退款"]
+    },
+    {
+      "id": "202512150003",
+      "orderNo": "FZ202512150003234567",
+      "status": "waitReceive",
+      "statusText": "待收货",
+      "createTime": "2025-12-15 09:10:00",
+      "deliverTime": "2025-12-15 14:30:00",
+      "products": [
+        {
+          "id": 103,
+          "name": "雅诗兰黛小棕瓶精华液50ml",
+          "image": "https://picsum.photos/200/200?random=1403",
+          "sku": "50ml 修护精华",
+          "price": 680,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 680,
+      "freight": 0,
+      "actualAmount": 680,
+      "logistics": {
+        "company": "顺丰速运",
+        "trackingNo": "SF1234567890",
+        "status": "运输中",
+        "latestInfo": "您的快件已到达【深圳南山中转场】"
+      },
+      "buttons": ["查看物流", "确认收货"]
+    }
+  ],
+
+  "couponList": [
+    {
+      "id": 1,
+      "name": "新人专享券",
+      "type": "满减",
+      "condition": 99,
+      "amount": 20,
+      "startTime": "2025-12-01 00:00:00",
+      "endTime": "2025-12-31 23:59:59",
+      "status": "未领取",
+      "scope": "全场通用",
+      "limitCount": 1
+    },
+    {
+      "id": 2,
+      "name": "满5000减200",
+      "type": "满减",
+      "condition": 5000,
+      "amount": 200,
+      "startTime": "2025-12-01 00:00:00",
+      "endTime": "2025-12-31 23:59:59",
+      "status": "已领取",
+      "scope": "数码家电",
+      "limitCount": 1
+    }
+  ],
+
+  "favoriteList": [
+    {
+      "id": 1,
+      "productId": 101,
+      "name": "iPhone 15 Pro Max 256GB",
+      "image": "https://picsum.photos/300/300?random=2101",
+      "price": 9999,
+      "originalPrice": 10999,
+      "sales": 1234,
+      "stock": 156,
+      "addTime": "2025-12-10 15:30:00",
+      "priceChanged": true,
+      "priceChangeType": "down",
+      "priceChangeDiff": 200
+    }
+  ],
+
+  "searchData": {
+    "searchHistory": ["iPhone 15", "Nike运动鞋", "雅诗兰黛", "坚果礼包"],
+    "hotSearch": [
+      {"id": 1, "keyword": "年货节", "rank": 1, "hot": true},
+      {"id": 2, "keyword": "iPhone 15 Pro Max", "rank": 2, "hot": true},
+      {"id": 3, "keyword": "羽绒服", "rank": 3, "hot": false}
+    ]
+  },
+
+  "apiResponses": {
+    "loginSuccess": {
+      "code": 200,
+      "message": "登录成功",
+      "data": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMDAwMSIsIm5hbWUiOiLpo57njKrnlKjmiLdfODg4OCIsImlhdCI6MTcwMjgwMDAwMH0.xxx",
+        "userInfo": {
+          "id": 10001,
+          "openid": "oABC123456789",
+          "nickname": "飞猪用户_8888",
+          "avatar": "https://picsum.photos/200/200?random=1201",
+          "mobile": "",
+          "gender": 1,
+          "city": "深圳",
+          "province": "广东",
+          "country": "中国",
+          "vipLevel": "VIP1",
+          "points": 0,
+          "createTime": "2025-12-17 10:30:00"
+        }
+      }
+    },
+    "createOrderSuccess": {
+      "code": 200,
+      "message": "订单创建成功",
+      "data": {
+        "orderId": "202512170001",
+        "orderNo": "FZ202512170001234567",
+        "totalAmount": 9999,
+        "actualAmount": 9799,
+        "payDeadline": "2025-12-17 10:45:00"
+      }
+    },
+    "error401": {
+      "code": 401,
+      "message": "登录已过期,请重新登录",
+      "data": null
+    },
+    "error400": {
+      "code": 400,
+      "message": "参数错误",
+      "data": null
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "授权登录",
+  "usingComponents": {
+    "u-button": "/node-modules/uview-ui/components/u-button/u-button",
+    "u-notify": "/node-modules/uview-ui/components/u-notify/u-notify"
+  }
+}

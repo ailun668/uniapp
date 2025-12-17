@@ -1,0 +1,1 @@
+<view class="home data-v-6f414694"><button type="default" data-event-opts="{{[['tap',[['goto',['/pages/my/index']]]]]}}" bindtap="__e" class="data-v-6f414694">登录</button><button type="default" data-event-opts="{{[['tap',[['actionsetNma',['$event']]]]]}}" bindtap="__e" class="data-v-6f414694">uxt 登录</button></view>

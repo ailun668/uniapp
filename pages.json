@@ -1,8 +1,8 @@
 {
-	
+
   	"easycom": {
-			"^u-(.*)": "uview-ui/components/u-$1/u-$1.vue"
-		},
+		"^u-(.*)": "uview-ui/components/u-$1/u-$1.vue"
+	},
 	// "easycom": {
 	//     "^u-(.*)": "@/uni_modules/uview-ui/components/u-$1/u-$1.vue"
 	// },
@@ -19,6 +19,12 @@
 				"navigationBarTitleText": "商品详情"
 			}
 		},
+		// {
+		// 	"path": "pages/cart/index",
+		// 	"style": {
+		// 		"navigationBarTitleText": "购物车"
+		// 	}
+		// },
 		{
 			"path": "pages/home/index",
 			"style": {
@@ -51,12 +57,12 @@
 		}
 	    // ,{
      //        "path" : "pages/components/auth/auth",
-     //        "style" :                                                                                    
+     //        "style" :
      //        {
      //            "navigationBarTitleText": "",
      //            "enablePullDownRefresh": false
      //        }
-            
+
      //    }
     ],
 	"globalStyle": {
@@ -90,8 +96,8 @@
 				 "text":"我的"
 			}
 		]
-		
-		
+
+
 	},
 	"condition" : { //模式配置，仅开发期间生效
 		"current": 0, //当前激活的模式(list 的索引项)

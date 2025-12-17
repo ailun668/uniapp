@@ -21,14 +21,14 @@ export const formatPrice = (price, symbol = '¥') => {
  * 格式化销量
  * @param {Number} sales - 销量
  * @returns {String} 格式化后的销量字符串
- * @example formatSales(1234) => "1.2k"
- * @example formatSales(12345) => "1.2w"
+ * @example formatSales(1234) => "1.2千"
+ * @example formatSales(12345) => "1.2万"
  */
 export const formatSales = (sales) => {
   if (typeof sales !== 'number') return '0'
   if (sales < 1000) return sales.toString()
-  if (sales < 10000) return (sales / 1000).toFixed(1) + 'k'
-  return (sales / 10000).toFixed(1) + 'w'
+  if (sales < 10000) return (sales / 1000).toFixed(1) + '千'
+  return (sales / 10000).toFixed(1) + '万'
 }
 
 /**

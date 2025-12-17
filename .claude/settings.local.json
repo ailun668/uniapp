@@ -38,7 +38,8 @@
       "mcp__semgrep__security_check",
       "Bash(if [ ! -d \"D:/Uniapp/Ailun/docs\" ])",
       "Bash(then mkdir -p \"D:/Uniapp/Ailun/docs\")",
-      "Bash(fi)"
+      "Bash(fi)",
+      "WebFetch(domain:localhost)"
     ],
     "deny": [],
     "ask": []

@@ -1,247 +1,470 @@
 <template>
-	<view class="content">
-		<text>PPPPPPPPPPPPPPPPPPPPPPPPPPPP</text>
+  <view class="home-page">
+    <!-- 搜索栏 -->
+    <view class="search-bar">
+      <u-search
+        placeholder="搜索商品"
+        :disabled="true"
+        @click="goSearch"
+        bg-color="#ffd300"
+      ></u-search>
+    </view>
 
+    <!-- 轮播图 -->
+    <view class="banner-section" v-if="bannerList.length">
+      <u-swiper
+        :list="bannerList"
+        keyName="image"
+        :autoplay="true"
+        :circular="true"
+        height="400rpx"
+        @click="handleBannerClick"
+        radius="12"
+      ></u-swiper>
+    </view>
 
-		<u-tag text="页面跳转" @click="navigateTo3()"></u-tag>
-		<u-tag text="跳转" type="warning" @click="navigateTo2()"></u-tag>
-		<u-tag text="标签" type="success"></u-tag>
-		<u-tag text="标签" type="error"></u-tag>
+    <!-- 分类导航 -->
+    <view class="category-section" v-if="categories.length">
+      <u-grid :col="4" :border="false">
+        <u-grid-item
+          v-for="item in categories"
+          :key="item.id"
+          @click="goCategory(item.id)"
+        >
+          <view class="category-item">
+            <image
+              :src="item.icon"
+              mode="aspectFit"
+              class="category-icon"
+            ></image>
+            <text class="category-name">{{ item.name }}</text>
+          </view>
+        </u-grid-item>
+      </u-grid>
+    </view>
 
-		<image class="logo" src="/static/logo.png"></image>
+    <!-- 秒杀专区 -->
+    <view class="flash-sale-section" v-if="flashSale.products && flashSale.products.length">
+      <view class="section-header">
+        <view class="title">
+          <text class="icon">⚡</text>
+          <text class="title-text">{{ flashSale.title || '限时秒杀' }}</text>
+        </view>
+        <view class="countdown" v-if="flashSaleEndTime > 0">
+          <u-count-down
+            :timestamp="flashSaleEndTime"
+            format="HH:mm:ss"
+            @finish="onCountdownFinish"
+          ></u-count-down>
+        </view>
+      </view>
 
-		<view>
-			<u-swipe-action>
-				<u-swipe-action-item :options="options1">
-					<view class="swipe-action u-border-top u-border-bottom">
-						<view class="swipe-action__content">
-							<text class="swipe-action__content__text">基础使用</text>
-						</view>
-					</view>
-				</u-swipe-action-item>
-			</u-swipe-action>
-		</view>
+      <scroll-view scroll-x class="flash-sale-list">
+        <view
+          v-for="item in flashSale.products"
+          :key="item.id"
+          class="flash-sale-item"
+          @click="goDetail(item.id)"
+        >
+          <image :src="item.image" mode="aspectFill" class="flash-image"></image>
+          <view class="flash-info">
+            <view class="flash-price">
+              <text class="sale-price">¥{{ item.salePrice }}</text>
+              <text class="original-price">¥{{ item.originalPrice }}</text>
+            </view>
+            <view class="flash-progress">
+              <u-line-progress
+                :percentage="calculateProgress(item.sold, item.stock)"
+                active-color="#ff6b6b"
+                :show-percent="false"
+                height="12"
+              ></u-line-progress>
+              <text class="progress-text">已抢{{ calculateProgress(item.sold, item.stock) }}%</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
 
+    <!-- 推荐商品 -->
+    <view class="recommend-section">
+      <view class="section-header">
+        <text class="title-text">为你推荐</text>
+      </view>
 
-		<view class="images4">
-			<view v-for="(v,i) in  5" :key="i" @click="locahurl()">
-				<image src="../../static/images/a.gif"></image>
-				<text>跳转1111 {{v}}</text>
-			</view>
+      <!-- 商品列表 -->
+      <view class="product-list" v-if="products.length">
+        <ProductCard
+          v-for="item in products"
+          :key="item.id"
+          :product="item"
+          @click="goDetail"
+          class="product-item"
+        />
+      </view>
 
-		</view>
-		<text>视频轮播</text>
-		<view style="width: 100%; height:300rpx;">
-			<u-swiper :list="list4" keyName="url" :autoplay="false" class="swiperimg" style="height: 100vh;"></u-swiper>
-		</view>
+      <!-- 空状态 -->
+      <EmptyState
+        v-else-if="!loading"
+        title="暂无商品"
+        description="敬请期待更多优质商品"
+      />
 
-		<view style="border: 5px solid yellow; margin: 20px; ">
-			<zujiantongxin ceshi='父亲传给儿子的数据====' @gaibianni='gaibianshuju($event)' />
-			子改变父亲：：：{{zujianchuanzhi}}====================
-		</view>
-
-		<view style="border: 10px solid #001A35; width: 100%;">
-			<view class="title6" style="padding:3px; background: #DEDEDE;">接口请求方法DDD.VUE</view>
-			<axios ceshi='父传子=======' />
-		</view>
-		<view style="height: 20rpx;"></view>
-	</view>
+      <!-- 加载更多 -->
+      <u-loadmore
+        :status="loadmoreStatus"
+        @loadmore="loadMore"
+        margin-top="20"
+        margin-bottom="20"
+      />
+    </view>
+  </view>
 </template>
 
 <script>
-	import zujiantongxin from './children/zujiantongxin.vue'
-	import axios from './children/axios.vue'
-	export default {
-		components: {
-			zujiantongxin,
-			axios
-		},
-		provide: {
-			message: '测试传入一个数据////'
-		},
-		data() {
-			return {
-				options1: [{
-					text: '删除'
-				}],
-				list4: [{
-					// url: 'https://cdn.uviewui.com/uview/resources/video.mp4',
-					url: 'https://cdn.uviewui.com/uview/swiper/swiper3.png',
-					title: '昨夜星辰昨夜风，画楼西畔桂堂东',
-					poster: 'https://cdn.uviewui.com/uview/swiper/swiper1.png'
-				}, {
-					url: 'https://cdn.uviewui.com/uview/swiper/swiper2.png',
-					title: '身无彩凤双飞翼，心有灵犀一点通'
-				}, {
-					url: 'https://cdn.uviewui.com/uview/swiper/swiper3.png',
-					title: '谁念西风独自凉，萧萧黄叶闭疏窗，沉思往事立残阳'
-				}],
-				title: 'Hello',
-				zujianchuanzhi: '好喜欢你',
-				//SW组件
-				background: ['color1', 'color2', 'color3'],
-				indicatorDots: true,
-				autoplay: true,
-				interval: 2000,
-				duration: 500,
-				istrue: false,
-				menutop: undefined
-			}
-		},
-		onLoad() {
-			const query = wx.createSelectorQuery();
-			query.select("#abde").boundingClientRect()
-			query.exec((res) => {
-				console.log(res, "=========>>");
-			})
-		},
-		methods: {
-			gaibianshuju() {
-				this.zujianchuanzhi += "我被盖板了====="
-			},
-			change() {},
-			navigateTo3() {
-				// uni.navigateTo({
-				// 	url: '/pages/my/about'
-				// });
-				this.$u.route({
-					url: '/pages/my/about'
-				});
-			},
-			navigateTo2() {
-				uni.navigateTo({
-					url: '/pages/my/abcd'
-				});
-			},
-			//页面跳转
-			locahurl() {
-				this.$u.route({
-					url: 'pages/my/qwr'
-				});
-			},
-			toBaseInfo() {
-				this.$u.toast('页面跳转页面跳转页面跳转页面跳转');
-				uni.showToast({
-					icon: 'none',
-					title: '22222222'
-				})
+import Mock from '@/mock/index.js'
+import { formatSales } from '@/utils/format.js'
+import ProductCard from '@/components/ProductCard/index.vue'
+import EmptyState from '@/components/EmptyState/index.vue'
 
-			}
+/**
+ * @page HomePage
+ * @description 首页,展示轮播图、分类、秒杀、推荐商品等
+ * @author AI Developer
+ * @date 2025-12-17
+ */
+export default {
+  name: 'HomePage',
 
-		},
-		computed: {
-			ccc: function() {
-				return this.istrue;
-			}
-		},
-		onPageScroll(e) {
-			console.log(e);
-			e.scrollTop >= 420 ? this.istrue = true : this.istrue = false;
-		}
-	}
+  components: {
+    ProductCard,
+    EmptyState
+  },
+
+  data() {
+    return {
+      // 轮播图列表
+      bannerList: [],
+      // 分类列表
+      categories: [],
+      // 秒杀数据
+      flashSale: {
+        title: '限时秒杀',
+        endTime: '',
+        products: []
+      },
+      // 推荐商品列表
+      products: [],
+      // 页码
+      page: 1,
+      // 每页数量
+      pageSize: 10,
+      // 加载状态
+      loading: false,
+      // 加载更多状态
+      loadmoreStatus: 'loadmore',
+      // 秒杀结束时间戳
+      flashSaleEndTime: 0
+    }
+  },
+
+  /**
+   * 页面加载
+   */
+  onLoad() {
+    this.initData()
+  },
+
+  /**
+   * 下拉刷新
+   */
+  onPullDownRefresh() {
+    this.page = 1
+    this.initData().then(() => {
+      uni.stopPullDownRefresh()
+    })
+  },
+
+  /**
+   * 上拉加载更多
+   */
+  onReachBottom() {
+    this.loadMore()
+  },
+
+  methods: {
+    /**
+     * 初始化页面数据
+     * @description 加载首页所有数据,包括轮播图、分类、秒杀、推荐商品
+     */
+    async initData() {
+      try {
+        this.loading = true
+        uni.showLoading({ title: '加载中' })
+
+        const res = await Mock.getHomepage()
+
+        if (res.code === 200) {
+          const { banners, categories, flashSale, recommendProducts } = res.data
+
+          this.bannerList = banners || []
+          this.categories = categories || []
+          this.flashSale = flashSale || { products: [] }
+          this.products = recommendProducts || []
+
+          // 计算秒杀结束时间戳
+          if (flashSale && flashSale.endTime) {
+            const endTime = new Date(flashSale.endTime).getTime()
+            const now = Date.now()
+            this.flashSaleEndTime = Math.max(0, endTime - now)
+          }
+
+          // 重置加载状态
+          this.loadmoreStatus = 'loadmore'
+        }
+      } catch (error) {
+        console.error('initData error:', error)
+        this.$u.toast('加载失败,请重试')
+      } finally {
+        this.loading = false
+        uni.hideLoading()
+      }
+    },
+
+    /**
+     * 加载更多商品
+     * @description 分页加载推荐商品
+     */
+    async loadMore() {
+      if (this.loadmoreStatus === 'loading' || this.loadmoreStatus === 'nomore') {
+        return
+      }
+
+      this.loadmoreStatus = 'loading'
+      this.page++
+
+      // 模拟加载延迟
+      setTimeout(() => {
+        // 这里应该调用API加载更多数据
+        // const res = await API.goods.getProductList({ page: this.page })
+
+        // 示例:假设加载到第3页就没有更多了
+        if (this.page >= 3) {
+          this.loadmoreStatus = 'nomore'
+        } else {
+          // 可以在这里添加更多商品到products数组
+          this.loadmoreStatus = 'loadmore'
+        }
+      }, 1000)
+    },
+
+    /**
+     * 计算秒杀进度百分比
+     * @param {Number} sold - 已售数量
+     * @param {Number} stock - 库存数量
+     * @returns {Number} 进度百分比
+     */
+    calculateProgress(sold, stock) {
+      if (!stock) return 0
+      return Math.floor((sold / stock) * 100)
+    },
+
+    /**
+     * 秒杀倒计时结束
+     * @description 倒计时结束后重新加载数据
+     */
+    onCountdownFinish() {
+      console.log('秒杀活动已结束')
+      this.$u.toast('活动已结束')
+      // 重新加载数据
+      this.initData()
+    },
+
+    /**
+     * 点击轮播图
+     * @param {Number} index - 轮播图索引
+     */
+    handleBannerClick(index) {
+      const banner = this.bannerList[index]
+      if (banner && banner.link) {
+        uni.navigateTo({ url: banner.link })
+      }
+    },
+
+    /**
+     * 跳转到搜索页
+     */
+    goSearch() {
+      uni.navigateTo({ url: '/pages/search/index' })
+    },
+
+    /**
+     * 跳转到分类页
+     * @param {Number} id - 分类ID
+     */
+    goCategory(id) {
+      uni.navigateTo({ url: `/pages/category/index?id=${id}` })
+    },
+
+    /**
+     * 跳转到商品详情
+     * @param {Number} id - 商品ID
+     */
+    goDetail(id) {
+      uni.navigateTo({ url: `/pages/goods/detail?id=${id}` })
+    }
+  }
+}
 </script>
 
-<style scoped lang="scss">
-	.swiperimg {
-		height: 400rpx;
-	}
+<style lang="scss" scoped>
+.home-page {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 20rpx;
 
-	.dispFlex {
-		width: 100%;
-		display: flex;
-		flex-wrap: wrap;
+  .search-bar {
+    padding: 20rpx 30rpx;
+    background-color: #ffd300;
+  }
 
-		button {
-			flex: 1;
-			width: 25%;
-			min-width: 25%;
-			max-width: 25%;
-		}
-	}
+  .banner-section {
+    padding: 20rpx 30rpx;
+  }
 
-	.scroll6 .tab {
-		width: 30rpx;
-		height: 30rpx;
-	}
+  .category-section {
+    background-color: #fff;
+    margin: 20rpx 0;
+    padding: 20rpx 0;
 
-	.action4 {
-		font-size: 60rpx;
-		color: #fff;
-		animation: .25s, 100ms;
-	}
+    .category-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
 
-	.content {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-	}
+      .category-icon {
+        width: 80rpx;
+        height: 80rpx;
+        margin-bottom: 10rpx;
+      }
 
-	.logo {
-		height: 200rpx;
-		width: 200rpx;
-		margin-top: 200rpx;
-		margin-left: auto;
-		margin-right: auto;
-		margin-bottom: 50rpx;
-	}
+      .category-name {
+        font-size: 24rpx;
+        color: #606266;
+      }
+    }
+  }
 
-	.logo2 {
-		width: 100rpx;
-		height: 100rpx;
-	}
+  .flash-sale-section {
+    background-color: #fff;
+    margin: 20rpx 0;
+    padding: 20rpx;
 
-	.text-area {
-		display: flex;
-		justify-content: center;
-	}
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20rpx;
 
-	.title {
-		font-size: 36rpx;
-		color: #8f8f94;
-	}
+      .title {
+        display: flex;
+        align-items: center;
 
-	.images4 {
-		display: flex;
-		justify-content: space-around;
-		text-align: center;
-		margin: 10px 0;
-		width: 100%;
-	}
+        .icon {
+          font-size: 36rpx;
+          margin-right: 10rpx;
+        }
 
-	.images4 image {
-		width: 80rpx;
-		height: 80rpx;
-	}
+        .title-text {
+          font-size: 32rpx;
+          font-weight: bold;
+          color: #303133;
+        }
+      }
 
-	.images4 text {
-		display: block;
-		font-size: 12px;
-	}
+      .countdown {
+        font-size: 24rpx;
+        color: #fa3534;
+      }
+    }
 
+    .flash-sale-list {
+      white-space: nowrap;
+      padding: 10rpx 0;
 
-	.u-page {
-		padding: 0;
-	}
+      .flash-sale-item {
+        display: inline-block;
+        width: 200rpx;
+        margin-right: 20rpx;
 
-	.u-demo-block__title {
-		padding: 10px 0 2px 15px;
-	}
+        .flash-image {
+          width: 200rpx;
+          height: 200rpx;
+          border-radius: 12rpx;
+        }
 
-	view {
-		width: auto;
-		height: auto;
-	}
+        .flash-info {
+          margin-top: 10rpx;
 
-	.swipe-action {
-		&__content {
-			padding: 25rpx 0;
+          .flash-price {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 8rpx;
 
-			&__text {
-				font-size: 15px;
-				color: $u-main-color;
-				padding-left: 30rpx;
-			}
-		}
-	}
+            .sale-price {
+              color: #fa3534;
+              font-size: 32rpx;
+              font-weight: bold;
+            }
+
+            .original-price {
+              color: #909399;
+              font-size: 24rpx;
+              text-decoration: line-through;
+              margin-left: 8rpx;
+            }
+          }
+
+          .flash-progress {
+            .progress-text {
+              display: block;
+              font-size: 20rpx;
+              color: #909399;
+              margin-top: 4rpx;
+              text-align: center;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .recommend-section {
+    background-color: #fff;
+    padding: 20rpx;
+    min-height: 400rpx;
+
+    .section-header {
+      margin-bottom: 20rpx;
+
+      .title-text {
+        font-size: 32rpx;
+        font-weight: bold;
+        color: #303133;
+      }
+    }
+
+    .product-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+
+      .product-item {
+        width: 340rpx;
+        margin-bottom: 20rpx;
+      }
+    }
+  }
+}
 </style>

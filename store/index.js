@@ -1,132 +1,116 @@
+/**
+ * @module Store
+ * @description Vuex状态管理主入口 - 重构版
+ * @author AI Developer
+ * @date 2025-12-17
+ */
+
 import Vue from "vue"
 import Vuex from 'vuex'
+
+// 导入模块
+import user from './modules/user.js'
+import cart from './modules/cart.js'
+
 Vue.use(Vuex)
 
+/**
+ * 应用全局状态
+ */
 const state = {
-	count: 166,
-	todos: [{
-			id: 1,
-			text: '水果类',
-			done: true
-		},
-		{
-			id: 2,
-			text: '苹果',
-			done: true
-		},
-		{
-			id: 3,
-			text: '苹果',
-			done: false
-		}
-	],
-
+	// 系统信息
+	systemInfo: {},
+	// 网络类型
+	networkType: '',
+	// 是否显示TabBar
+	showTabBar: true
 }
 
-const getters = {}
-
-const mutations = {}
-
-const actions = {
-	actionsetNma() {
-		uni.showToast({
-			icon: 'none',
-			title: '我是一个外部方法'
-		})
-	},
-	login() {
-		uni.showToast({
-			icon: 'none',
-			title: 'VUEX login 方法'
-		})
-	},
-	//微信登录 异步必须放在这里，而不是放在mutations 里面
-	wxappid(context) {
-		return new Promise((resolve, reject) => {
-			uni.login({
-				provider: 'weixin',
-				success: res1 => {
-					console.log('微信code', res1);
-					//后台登录的地址
-					Vue.prototype.$u.api.login({
-						code: res1.code,
-						appid: Vue.prototype.appid,
-						token: uni.getStorageSync("token")
-					}).then(res2 => {
-						console.log("返回登录信息", res2);
-						uni.setStorageSync("token", res2.data.token)
-
-						if (res2, msg === '登录陈宫') {
-							Vue.prototype.$u.toast('登录成功');
-							context.commit("setUserInfo", res2.data);
-							context.commit("setIslogin", true); //设置状态为登录成功
-							context.commit("setNeedAuth", false) //无需授权
-						}
-						resolve('login执行完毕');
-					})
-				},
-				fail: res3 => {
-					Vue.prototype.$u.toast('授权失败');
-					reject('登录完毕，获取code 失败')
-				}
-			})
-		})
-	},
-	authUserInfo(context) {
-		return new Promise((resolve, reject) => {
-			console.log('正在授权');
-			uni.getUserProfile({
-				provider: 'weixin',
-				lang: 'zh_CN',
-				success: res => {
-					console.log('用户' + JSON.stringify(res));
-					// context.commit("setUserInfo", {
-					// 	nickname: res.userInfo.nickName,
-					// 	sex: res.userInfo.gender === 1,
-					// 	avatar: res.userInfo.avatarUrl,
-					// 	city: res.userInfo.city
-					// })
-					// console.log('userinfo', res.userInfo);
-					// uni.showLoading({
-					// 	mask: true,
-					// 	title: '正在授权'
-					// })
-
-
-					//后台用户授权
-
-					Vue.prototype.$u.api.auth({
-						appid: Vue.prototype.appid,
-						userinfo: context.state.userinfo //注意使用方法
-					}).then(res => {
-						console.log('授权登录结构', res);
-						// if (res.msg === '授权成功') {
-						// 	context.commit("setUserInfo", true);
-						// 	this.dispatch("updateUserInfo");
-						// 	uni.hideLoading();
-						// 	context.commit('setNeedAuth', false) //无需授权
-						// } else {
-						// 	Vue.prototype.$u.toast('授权失败');
-						// }
-						resolve('授权执行完毕');
-					}).catch(err => {
-						uni.hideLoading();
-						Vue.prototype.$u.toast('授权出错');
-						reject('获取出错');
-					})
-
-				}
-			})
-		})
+/**
+ * 全局Getters
+ */
+const getters = {
+	/**
+	 * 获取设备类型
+	 */
+	deviceType: state => {
+		return state.systemInfo.platform || 'unknown'
 	}
-
 }
 
+/**
+ * 全局Mutations
+ */
+const mutations = {
+	/**
+	 * 设置系统信息
+	 * @param {Object} systemInfo - 系统信息
+	 */
+	SET_SYSTEM_INFO(state, systemInfo) {
+		state.systemInfo = systemInfo
+	},
 
+	/**
+	 * 设置网络类型
+	 * @param {String} networkType - 网络类型
+	 */
+	SET_NETWORK_TYPE(state, networkType) {
+		state.networkType = networkType
+	},
+
+	/**
+	 * 设置TabBar显示状态
+	 * @param {Boolean} show - 是否显示
+	 */
+	SET_TABBAR_SHOW(state, show) {
+		state.showTabBar = show
+	}
+}
+
+/**
+ * 全局Actions
+ */
+const actions = {
+	/**
+	 * 初始化应用
+	 * @param {Object} context - Vuex context
+	 */
+	async initApp({ commit }) {
+		try {
+			// 获取系统信息
+			const systemInfo = uni.getSystemInfoSync()
+			commit('SET_SYSTEM_INFO', systemInfo)
+
+			// 获取网络类型
+			const networkInfo = await new Promise((resolve) => {
+				uni.getNetworkType({
+					success: resolve
+				})
+			})
+			commit('SET_NETWORK_TYPE', networkInfo.networkType)
+
+			// 加载购物车
+			await this.dispatch('cart/loadCart')
+
+			console.log('应用初始化完成')
+		} catch (error) {
+			console.error('initApp error:', error)
+		}
+	}
+}
+
+/**
+ * 创建Vuex Store实例
+ */
 const store = new Vuex.Store({
 	state,
 	getters,
 	mutations,
-	actions
+	actions,
+	modules: {
+		user,
+		cart
+	}
 })
-export default store;
+
+export default store
